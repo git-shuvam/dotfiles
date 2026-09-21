@@ -1,0 +1,53 @@
+cache-dir = "${HOME}/.cache/ruff"
+exclude = [
+    ".git",
+    "__pycache__",
+    ".venv",
+    "venv",
+    "build",
+    "dist"
+]
+line-length = 120
+# src = ["src", 'test']
+fix = true
+output-format = "grouped"
+respect-gitignore = true
+per-file-ignores = {
+    "migrations/*" = ["ALL"]
+}
+show-fixes = true # Show progress bar when running Ruff
+force-exclude = true # Run on changed files only (good for pre-commit hooks)
+
+[lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "UP",
+    "B",
+    "C4",
+    "N",
+    "RUF",
+    "PT"
+]
+ignore = [
+    "E501",
+    "E731"
+]
+fixable = ["ALL"]
+task-tags = [
+    "TODO",
+    "FIXME"
+]
+unfixable = [
+    "B007"# e.g. don't auto-fix some risky rules
+]
+preview = false
+
+[format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+docstring-code-format = true
+preview = false

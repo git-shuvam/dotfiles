@@ -11,40 +11,38 @@ _root:
 # Clean up dotfiles
 [private]
 cleanup:
-    bash ./bin/cleanup
+    #!/usr/bin/env bash
+    echo 'Cleaning generated dotfiles artifacts...'
+    for path in \
+        ".cache/nvim" \
+        ".cache/zsh" \
+        ".config/coc" \
+        ".history" \
+        ".local/share/nvim" \
+        ".local/share/vim" \
+        ".local/share/zsh/" \
+        ".local/state/zsh/" \
+        ".netrwhist" \
+        ".vim" \
+        ".viminfo" \
+        ".zcompcache" \
+        ".zsh_sessions"; do
+        _path="$HOME/$path"
+        if [ -e "$_path" ]; then
+            rm -rf "$_path" && echo "🗑️ $_path"
+        fi
+    done
 
-
-# -R: remove and re-create symlinks
-# -D: delete symlinks
-# -t: target directory(HOME)
-# -d: source directory(dotfiles)
-# --adopt: [🚨] if file exits in target dir, move it to source dir and create symlink
-# -n/--no/--simulate + -vv: dry-run
-
-
-_sync os:
-    stow -R shared {{os}} nvim
-
-_unsync os:
-    stow -D shared {{os}} nvim
-    just cleanup
-
-
-# Install and uninstall dotfiles using GNU Stow
-[macos]
-sync: (_sync 'macos')
-
-# Uninstall dotfiles using GNU Stow
-[macos]
-unsync: (_unsync 'macos')
+stow *opt:
+    stow {{opt}}
 
 # Install and uninstall dotfiles using GNU Stow
-[linux]
-sync: (_sync 'ubuntu')
+sync: ( stow '-R home' )
+
 
 # Uninstall dotfiles using GNU Stow
-[linux]
-unsync: (_unsync 'ubuntu')
+unsync: ( stow '-D home' ) cleanup
+
 
 # Commit changes to git
 commit:
