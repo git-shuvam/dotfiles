@@ -72,3 +72,4 @@ plugins/**
 .netrwhist
 coc/
 pack/
+.backup/

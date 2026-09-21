@@ -1,3 +1,3 @@
-require('minimal.options')
-require('minimal.autocmds')
-require('minimal.plugins')
+require("minimal.options")
+require("minimal.autocmds")
+require("minimal.plugins")
